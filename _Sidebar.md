@@ -13,5 +13,6 @@
 - **[Exports & BonnData](Exports-and-BonnData)**
 
 #### Engineering
+- **[Building from Source (Linux / macOS / Windows)](Building-from-Source)**
 - **[Architecture & Developer Guide](Architecture-and-Developer-Guide)**
 - **[Changelog](Changelog)**
