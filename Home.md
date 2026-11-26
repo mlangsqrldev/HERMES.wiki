@@ -34,21 +34,21 @@ flowchart LR
 
 | Guide | What You Will Find |
 | :--- | :--- |
-| **[Getting Started](Getting-Started)** | Portable Windows `.exe` launch, dev installation, global header defaults, and the 6-step workflow |
-| **[CARARE 2.0.6 Data Model](CARARE-Data-Model)** | The 4-pillar model, XSD conformance (`carare-v2.0.6.xsd`), mandatory fields, and bibliographic references |
-| **[Relations & Hierarchy](Relations-and-Hierarchy)** | Step 5 Two-List Relations UI, object hierarchies, Master/Derivative links, per-model Activity assignment, and Auto-Match |
-| **[3D Metadata & DAP](3D-Metadata-and-DAP)** | Photogrammetry/SfM, SLS, TLS, 3D Inspector, Web-GLB derivatives, IPTC AI transparency, and the 5-dimension DAP |
-| **[Authority Files & Pools](Authority-Files-and-Pools)** | HECTOR SKOSMOS, GND, ORCID, PeriodO, Pleiades, GeoNames, EPSG, local pools, and JSON backup/restore |
-| **[Exports & BonnData](Exports-and-BonnData)** | Live XML split-screen, combined/split CARARE XML, BagIt RFC 8493, PDF reports, BonnData API, and JSON templates |
-| **[Building from Source](Building-from-Source)** | Step-by-step self-build guides for **Linux** (`.deb`/`.rpm`/`.AppImage`), **macOS** (`.app`/`.dmg`/Universal), **Windows** (`.exe`/`.msi`), and Web mode |
-| **[Architecture & Developer Guide](Architecture-and-Developer-Guide)** | Codebase layout, Tauri 2 / Rust backend, testing with Vitest, XSD validation, and release builds |
-| **[Changelog](Changelog)** | Consolidated release history from `v0.1.5` to `v0.1.35` |
+| **[Getting Started](Getting-Started.md)** | Portable Windows `.exe` launch, dev installation, global header defaults, and the 6-step workflow |
+| **[CARARE 2.0.6 Data Model](CARARE-Data-Model.md)** | The 4-pillar model, XSD conformance (`carare-v2.0.6.xsd`), mandatory fields, and bibliographic references |
+| **[Relations & Hierarchy](Relations-and-Hierarchy.md)** | Step 5 Two-List Relations UI, object hierarchies, Master/Derivative links, per-model Activity assignment, and Auto-Match |
+| **[3D Metadata & DAP](3D-Metadata-and-DAP.md)** | Photogrammetry/SfM, SLS, TLS, 3D Inspector, Web-GLB derivatives, IPTC AI transparency, and the 5-dimension DAP |
+| **[Authority Files & Pools](Authority-Files-and-Pools.md)** | HECTOR SKOSMOS, GND, ORCID, PeriodO, Pleiades, GeoNames, EPSG, local pools, and JSON backup/restore |
+| **[Exports & BonnData](Exports-and-BonnData.md)** | Live XML split-screen, combined/split CARARE XML, BagIt RFC 8493, PDF reports, BonnData API, and JSON templates |
+| **[Building from Source](Building-from-Source.md)** | Step-by-step self-build guides for **Linux** (`.deb`/`.rpm`/`.AppImage`), **macOS** (`.app`/`.dmg`/Universal), **Windows** (`.exe`/`.msi`), and Web mode |
+| **[Architecture & Developer Guide](Architecture-and-Developer-Guide.md)** | Codebase layout, Tauri 2 / Rust backend, testing with Vitest, XSD validation, and release builds |
+| **[Changelog](Changelog.md)** | Consolidated release history from `v0.1.5` to `v0.1.36` |
 
 ---
 
-## Current Release (`v0.1.35`)
+## Current Release (`v0.1.36`)
 
-- **Portable Windows binary:** `HERMES_Windows_Release_Package/HERMES_v0.1.35_2026-11-26.exe`
+- **Portable Windows binary:** `HERMES_Windows_Release_Package/HERMES_v0.1.36_2026-11-26.exe`
 - **Built-in bilingual manual:** `public/manual.html` (also standalone at `HERMES_Windows_Release_Package/HERMES_Manual.html`)
 - **Sample dataset:** `samples/giza_pyramid_carare_2.0.6.xml` (1 Collection, 10 Heritage Assets in a 4-level hierarchy, 20 Digital Resources, 1 Activity)
 - **Target schema:** CARARE 2.0.6 (`http://www.carare.eu/carareSchema`)

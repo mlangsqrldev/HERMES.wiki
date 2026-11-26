@@ -100,7 +100,7 @@ python -c "import lxml.etree as ET; s = ET.XMLSchema(ET.parse('carare-v2.0.6.xsd
 
 ## 5. Building Releases (Linux, macOS & Windows)
 
-For complete platform-specific dependency installation and build commands for **Linux** (Debian/Ubuntu, Fedora, Arch — `.deb`, `.rpm`, `.AppImage`), **macOS** (Apple Silicon, Intel, Universal `.app` & `.dmg`), **Windows** (`.exe`, `.msi`, NSIS), and Rust-free Web mode, see **[Building from Source](Building-from-Source)**.
+For complete platform-specific dependency installation and build commands for **Linux** (Debian/Ubuntu, Fedora, Arch — `.deb`, `.rpm`, `.AppImage`), **macOS** (Apple Silicon, Intel, Universal `.app` & `.dmg`), **Windows** (`.exe`, `.msi`, NSIS), and Rust-free Web mode, see **[Building from Source](Building-from-Source.md)**.
 
 ### Windows Release Checklist
 1. Bump version in:
