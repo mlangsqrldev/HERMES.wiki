@@ -4,6 +4,30 @@ Consolidated release history for **HERMES (Heritage Metadata Entry System)**.
 
 ---
 
+## `v1.38.0` (2026-12-10) — Modular Repository Plugins (Dataverse/BonnData + Zenodo), RFC 8493 Multi-Package BagIt & Gold-Standard Mapping
+- **Modular Repository Plugin Architecture (`repositoryPlugins.js`, `ApiSettingsModal.vue`, `main.rs`)**:
+  - Separated HERMES Core (CARARE 2.0.6 + DAP + Standalone RFC 8493 BagIt) from optional toggleable **Repository Plugins** (all **OFF by default** for a 100% neutral open-source workspace).
+  - **Dataverse / BonnData Plugin**: Supports presets for **BonnData (Uni Bonn)**, **HeiDATA (Uni Heidelberg)**, **DaRUS (Uni Stuttgart)**, **GRO.data (Uni Göttingen)**, and **Custom Dataverse URL**.
+  - **Zenodo Plugin (`zenodoExporter.js`, Rust `upload_file_to_zenodo_stream` / `upload_text_file_to_zenodo`)**: Full 5-step Zenodo Deposition API v1 workflow (Production `zenodo.org` & Sandbox `sandbox.zenodo.org`), pre-reserved DOI, HTML description, ORCID creators & `ProjectLeader`/`HostingInstitution` contributors, optional Community slug, Bucket streaming (`PUT`, up to 50 GB) with live MB/s & ETA, MD5 verification, `fetch.txt` & `README.txt`.
+  - **Institutional Drop-In Config (`hermes.config.json`)**: Auto-loaded via Rust `read_portable_config` from the executable directory (`HERMES_Windows_Release_Package/hermes.config.example.json` included).
+- **RFC 8493 Multi-Package BagIt (`.tar.gz`) Streaming Engine (`src-tauri/src/bagit.rs`, `bagitMultiPackage.js`, `BagItMultiPackageModal.vue`)**:
+  - Multi-GB Rust streaming tar+gzip archiver computing SHA-256, SHA-512, and MD5 simultaneously with live dual progress bars, MB/s, and ETA.
+  - Non-destructive traveling provenance embedded into **OBJ**, **GLB (glTF 2.0 `asset.extras`)**, and **PLY** payloads without touching source files on disk.
+  - Central Package `1 of N` (`CARARE XML`, `README.txt`, `fetch.txt`, SHA-256/512 manifests) + independent data Bags `2..N` + Standalone offline archive mode.
+  - Automatic detection of Dataverse's 20 GB API limit with 1-click `≤ 18 GB` RFC 8493 chunk splitting, dedicated subfolders, existing `.tar.gz` reuse, compulsory root `README.txt` upload, and `<hasPart>` File-DOI + `BonnData Repository Path` syncing into CARARE 2.0.6 XML.
+- **Gold-Standard BonnData / Dataverse Metadata Mapping (`bonndataExporter.js`)**:
+  - Prominent **Metadata Language** selector (`en` default, never silently overwritten to `de-DE`) strictly filtering all localized fields before draft creation.
+  - Pre-upload **Authors vs. Contributors** selection checkboxes with automatic classification of pure `Contact` / `Project Leader` roles, dual-role `Project Leader` contributors, `Hosting Institution` mapping, and ORCID merging across academic title variants.
+  - Single cleanly formatted **HTML `dsDescription`** (`<p>`, `<b>`, `<i>`, `<ul><li><code>`) with automatic BagIt folder list and mandatory attribution/copyright notice.
+  - **DFG Subject Refinement (`dfgfo2024`)**, Geospatial **`CoordinateReferenceSystem` (`EPSG`)**, `Other Reference` separation for background bibliography, and automatic `HERMES` software provenance.
+- **Form, Vocabulary & UX Improvements (`v1.37.1` – `v1.37.3`)**:
+  - Fixed live ORCID search & full field import; removed redundant typical-role presets from Organization Pool; prevented unsolicited pre-filling on Save All or new Activities.
+  - Switched HECTOR lookups to production `vocabs.bcdh.uni-bonn.de`; added HECTOR file-format lookup; introduced controlled role vocabulary (`roleVocabulary.js`: MARC Relators, CRediT, Getty AAT + HECTOR/GND).
+  - Free multi-select Scaling (without HECTOR lock-in), automatic comma-to-dot decimal normalization (`numberUtils.js`), strictly isolated `formatDetails` per Digital Resource, `Punktwolke_Anzahl` / `Point_Cloud_Count`, optional Resource ID/DOI for offline BagIt workflows, multi-select + category/manufacturer filters in Equipment Pool, last-3-used places memory (`PlaceAutocomplete.vue`, `SpatialSection.vue`), inline publication statement, and Live XML active-entity highlighting.
+- **Verification**: 58 / 58 Vitest unit tests + 5 / 5 Rust Cargo tests passing; end-to-end validated on the ~98 GB Synagogue of Ostia Antica pilot dataset (`doi:10.60507/FK2/7BXA4G`, 0 CARARE 2.0.6 XSD errors).
+
+---
+
 ## `v0.1.36` (2026-11-26) — Triple-Agent Quality, XSD Conformance & Security Release
 - **Strict CARARE 2.0.6 XSD Conformance (0 Validation Errors)**:
   - Enforced strict XSD child-element and attribute whitelists in the XML serializer (`App.vue`), fixing illegal attributes on `<keywords>`/`<materials>`/`<methods>`/`<techniques>`, dropping invalid `<contacts><type>`, `<activity><rights>`, `<activity><isSuccessorOf>`, `<digitalResource><wasDigitizedBy>`, `<collectionInformation><recordInformation>`, and `<quickpoint><uri>`, and enforcing `maxOccurs="1"` on `<activity><spatial>`.
